@@ -182,8 +182,9 @@ def create_default_catalog():
 
 
 if __name__ == "__main__":
+    base_dir = Path(__file__).resolve().parent
     catalog = create_default_catalog()
     renderer = SkillHtmlRenderer()
-    builder = PortfolioPageBuilder("index.html", renderer)
+    builder = PortfolioPageBuilder(base_dir / "index.html", renderer)
     updated_file = builder.build(catalog)
     print(f"[완료] 총 {len(catalog)}개의 기술 항목을 반영하여 '{updated_file}' 파일을 갱신했습니다.")
